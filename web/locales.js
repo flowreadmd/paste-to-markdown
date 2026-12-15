@@ -6,15 +6,15 @@ function add(code, ...rows) {
   if (words.length !== fields.length || words.some(x => !x)) throw Error(code);
   languages[code] = Object.fromEntries(fields.map((key,i)=>[key,words[i]]));
 }
-add('zh','简体中文|在线转 Markdown|复制 AI 回答、网页或 Word 文档，保留标题、列表、表格和代码。|在线转 Markdown - 免费网页、Word、表格与 AI 回答转换器',
+add('zh','简体中文|在线转 Markdown|复制 AI 回答、网页或 Word 文档，保留标题、列表、表格和代码。|在线转 Markdown - 网页、Word 表格与 ChatGPT 回答转换器',
 '从剪贴板粘贴|在这里粘贴内容|试试示例|AI 回答|表格|网页|重新粘贴|下载 .md|复制 Markdown|阅读预览|在 Reader 中打开|返回编辑',
 '用 ⇧⌘V 把下一段回答收藏到 Mac。|下载 Mac 版|已转换|部分格式可能丢失|已复制|请使用系统菜单或快捷键。|请先复制一段文字再粘贴。|切换主题',
-'怎样把 ChatGPT、网页或 Word 表格转成 Markdown？|选中原文并复制，在上方粘贴。对照预览修改后，复制 Markdown 或下载 .md 文件。如果只复制了纯文本，原来的格式可能无法还原。|粘贴的内容会上传吗？|不会。转换在浏览器内完成，请在关闭页面前复制或下载 Markdown。',
+'怎样把 ChatGPT、网页或 Word 表格转成 Markdown？|选中 ChatGPT、Claude 或 Gemini 回答的正文，或在 Word 中选中表格，复制后粘贴到上方。Flow Paste 将剪贴板中的 HTML 转为 Markdown，无需上传 .docx 文件。对照预览修改后，复制或下载 .md 文件。若只得到纯文本，试试直接选中原文复制，已丢失的格式无法还原。|粘贴的内容会上传吗？|不会。转换在浏览器内完成，请在关闭页面前复制或下载 Markdown。',
 '怎样记好一篇笔记？|从一个问题开始|用一个例子说明|路线|距离|环湖|穿林');
-add('en','English|Convert to Markdown|Paste AI answers, web pages or Word documents. Keep headings, lists, tables and code.|Free Online Markdown Converter for Rich Text, Word, Tables and AI Answers',
+add('en','English|Convert to Markdown|Paste AI answers, web pages or Word documents. Keep headings, lists, tables and code.|HTML to Markdown Converter for ChatGPT, Web Pages and Word',
 'Paste from clipboard|Paste your content here|Try an example|AI answer|Table|Web page|Start over|Download .md|Copy Markdown|Preview|Open in Reader|Back to editor',
 'Save answers on your Mac with ⇧⌘V.|Get Flow for Mac|Converted|Check formatting|Copied|Use the system menu or keyboard shortcut.|Copy some text and try again.|Switch theme',
-'How do I convert ChatGPT answers, web pages or Word tables to Markdown?|Select and copy the original content, then paste it above. Edit the previewed text and copy Markdown or download a .md file. Plain text may have lost the original formatting.|Is my content uploaded?|No. Conversion runs in your browser. Save your work before closing the page.',
+'How do I convert ChatGPT answers, web pages or Word tables to Markdown?|Select the formatted answer in ChatGPT, Claude or Gemini, or select cells in Word. Copy and paste the selection above. Flow Paste converts clipboard HTML to Markdown without a .docx upload. Check the preview, then copy or download the .md file. If a copy button returns plain text, select the original content directly. Lost formatting cannot be recovered.|Is my content uploaded?|No. Conversion runs in your browser. Save your work before closing the page.',
 'How to take better notes|Start with a question|Include an example|Route|Distance|Lake|Forest');
 add('zh-Hant','繁體中文|線上轉 Markdown|貼上 AI 回覆、網頁或 Word 文件，保留標題、清單、表格與程式碼。|線上轉 Markdown - 免費網頁、Word、表格與 AI 回覆轉換工具',
 '從剪貼簿貼上|在這裡貼上內容|試試範例|AI 回覆|表格|網頁|重新貼上|下載 .md|複製 Markdown|預覽|在 Reader 開啟|返回編輯',

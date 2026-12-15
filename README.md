@@ -1,5 +1,11 @@
 **English** · [简体中文](README.zh-CN.md)
 
+# Flow Paste · HTML to Markdown converter
+
+Copy formatted text from ChatGPT, Claude, Gemini, a web page or Word. Flow Paste converts the HTML on your clipboard to editable Markdown in your browser. It supports 16 interface languages.
+
+[Convert to Markdown online](https://flowreadmd.com/paste/en/?utm_source=github&utm_medium=readme&utm_campaign=paste)
+
 <a href="https://flowreadmd.com/paste/en/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=paste"><img src="media/cover-en.png" width="100%" alt="Flow Paste · Try Flow Paste"></a>
 
 <p align="center">
@@ -8,13 +14,22 @@
   <a href="https://apps.apple.com/app/id6823574802?pt=129406481&amp;ct=github_paste&amp;mt=12"><img src="media/mac-en.svg" width="190" alt="Get Flow for Mac"></a>
 </p>
 
-Turn rich clipboard content into Markdown in your browser. The conversion engine runs locally, without an account or an AI service.
+## How do I convert a ChatGPT answer to Markdown?
 
-[Flow](https://flowreadmd.com/) · [Flow Reader](https://github.com/flowreadmd/markdown-reader) · [GitHub](https://github.com/flowreadmd)
+Select the answer and copy it. Paste into Flow Paste with **⌘V** or **Ctrl+V**, compare the preview with the original, then copy the Markdown or download a .md file. If a chat app’s copy button returns plain text, select the formatted answer directly. Formatting lost before pasting cannot be recovered.
 
-## Copy a table. Keep the columns.
+## Convert a web or Word table to Markdown
 
-Paste a selection with **⌘V** or **Ctrl+V**. Edit the Markdown on the left, check the preview on the right, then copy or download the result. A plain-text selection cannot recover formatting the source application already removed.
+Copy a two-column table or choose the **Table** example. The Markdown looks like this.
+
+```markdown
+| Route | Distance |
+| --- | --- |
+| Lake | 6 km |
+| Forest | 4 km |
+```
+
+Flow Paste reads clipboard content. Select the cells in Word first. No .docx upload is needed.
 
 ![Markdown editor and reading preview](media/result-en.png)
 
@@ -42,3 +57,5 @@ For the optional full-screen reading view, build [Flow Reader](https://github.co
 Copy an answer, then press **⇧⌘V** in [Flow for Mac](https://apps.apple.com/app/id6823574802?pt=129406481&ct=github_paste&mt=12) to keep it in a local library.
 
 [MIT](LICENSE) · [Notices](NOTICE.md)
+
+[Flow Reader](https://github.com/flowreadmd/markdown-reader) · [Flow](https://github.com/flowreadmd)

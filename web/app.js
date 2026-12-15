@@ -24,7 +24,8 @@ function localize(code) {
   document.title = l.title + ' | Flow Paste';
   $('lang').value = code;
   const reader = new URL($('readerLink').href);
-  reader.searchParams.set('lang',code);
+  reader.pathname = '/reader/'+code+'/';
+  reader.searchParams.delete('lang');
   $('readerLink').href = reader.href;
   $('language').textContent = l.name;
   $('lead').innerHTML = l.lead.replace('Markdown','<em>Markdown</em>');
@@ -39,7 +40,10 @@ function localize(code) {
   const link = document.querySelector('link[hreflang="'+code+'"]');
   document.querySelector('link[rel=canonical]').href = link.href;
   document.querySelector('meta[name=description]').content = l.faq + ' ' + l.sub;
-  for (const [name,value] of Object.entries({title:document.title,description:l.sub,url:link.href})) {
+  const image = new URL('../'+(code.startsWith('zh')?'cover-zh.png':'social.png'),link.href).href;
+  const schema = document.querySelector('[type="application/ld+json"]');
+  schema.textContent = JSON.stringify({...JSON.parse(schema.textContent), inLanguage:code, description:l.sub, url:link.href, image});
+  for (const [name,value] of Object.entries({title:document.title,description:l.sub,url:link.href,image})) {
     document.querySelector('meta[property="og:'+name+'"]').content = value;
   }
 }

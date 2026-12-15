@@ -1,5 +1,11 @@
 [English](README.md) · **简体中文**
 
+# Flow Paste · 网页、表格和 AI 回答在线转 Markdown
+
+从 ChatGPT、Claude、Gemini、网页或 Word 复制带格式的内容。Flow Paste 在浏览器里将剪贴板中的 HTML 转成可编辑的 Markdown，支持 16 种界面语言。
+
+[在线转 Markdown](https://flowreadmd.com/paste/zh/?utm_source=github&utm_medium=readme&utm_campaign=paste)
+
 <a href="https://flowreadmd.com/paste/zh/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=paste"><img src="media/cover-zh.png" width="100%" alt="Flow Paste · 在线转 Markdown"></a>
 
 <p align="center">
@@ -8,13 +14,22 @@
   <a href="https://apps.apple.com/app/id6823574802?pt=129406481&amp;ct=github_paste&amp;mt=12"><img src="media/mac-zh.svg" width="190" alt="下载 Mac 版"></a>
 </p>
 
-从 AI 回答、网页或文档复制一段内容，按 **⌘V** 或 **Ctrl+V**，在浏览器里整理成 Markdown。转换在本机完成，无需登录或调用大模型。
+## 如何把 ChatGPT 回答转成 Markdown？
 
-[Flow](https://flowreadmd.com/) · [Flow Reader](https://github.com/flowreadmd/markdown-reader) · [GitHub](https://github.com/flowreadmd)
+选中回答正文并复制，在 Flow Paste 按 **⌘V** 或 **Ctrl+V**。对照预览检查标题、列表和代码，再复制结果或下载 .md 文件。若来源的复制按钮只提供纯文本，可以改为直接选中正文复制。已丢失的格式无法从纯文本恢复。
 
-## 复制表格，保留行列
+## 网页或 Word 表格转换示例
 
-在左侧修改 Markdown，右侧实时查看效果。复制或下载的内容不会加水印。如果来源只提供纯文本，已经丢失的格式无法还原。
+复制一个两列的表格，或点击「表格」示例。下方是转换后的 Markdown。
+
+```markdown
+| 路线 | 距离 |
+| --- | --- |
+| 环湖 | 6 km |
+| 穿林 | 4 km |
+```
+
+转换对象是剪贴板内容。请先在 Word 里选中所需部分，无需上传 .docx 文件。
 
 ![源码和阅读预览](media/result-zh.png)
 
@@ -40,3 +55,5 @@ python3 -m http.server 8081 --bind 127.0.0.1 --directory dist
 常用这个流程？在 Mac 上复制后按 **⇧⌘V**，用 [Flow Mac 版](https://apps.apple.com/cn/app/id6823574802?pt=129406481&ct=github_paste&mt=12) 直接收藏进本地笔记库。
 
 [MIT](LICENSE) · [许可说明](NOTICE.md)
+
+[Flow Reader](https://github.com/flowreadmd/markdown-reader) · [Flow](https://github.com/flowreadmd)

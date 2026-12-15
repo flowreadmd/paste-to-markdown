@@ -123,7 +123,9 @@ try {
     assert.equal(html.match(/hreflang=/g).length,codes.length+1);
     await page.goto(base+'/'+code+'/');
     assert.equal(await page.inputValue('#lang'),code);
-    assert.equal(new URL(await page.getAttribute('#readerLink','href')).searchParams.get('lang'),code);
+    assert.equal(new URL(await page.getAttribute('#readerLink','href')).pathname,'/reader/'+code+'/');
+    assert.equal(JSON.parse(await page.textContent('[type="application/ld+json"]')).inLanguage,code);
+    assert.ok(await page.locator('[property="og:image"]').count());
     assert.equal(await page.textContent('#lead'),languages[code].lead);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),code);
     await page.click('#answer');
