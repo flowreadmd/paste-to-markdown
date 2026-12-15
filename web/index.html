@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="{{code}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; img-src 'self' data: blob:; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>{{title}} | Flow Paste</title>
+<meta name="description" content="{{faq}} {{sub}}">
+<meta property="og:title" content="{{title}} | Flow Paste">
+<meta property="og:description" content="{{sub}}">
+<meta property="og:type" content="website">
+{{links}}
+<link rel="icon" href="{{root}}favicon.png">
+<link rel="stylesheet" href="{{root}}style.css">
+<script src="{{root}}marked.js" defer></script><script src="{{root}}purify.js" defer></script><script src="{{root}}engine.js" defer></script>
+<script src="{{root}}app.js" type="module"></script>
+</head>
+<body>
+<header><a class="brand" href="https://flowreadmd.com/"><img src="{{root}}favicon.png" alt="">Flow Paste</a>
+<nav>
+<a id="readerLink" href="https://flowreadmd.com/reader/?lang={{code}}&amp;utm_source=paste" target="_blank" rel="noopener">Reader ↗</a>
+<a href="https://github.com/flowreadmd/paste-to-markdown" target="_blank" rel="noopener">GitHub ↗</a>
+<div class="picker"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span id="language">{{name}}</span>⌄<select id="lang" aria-label="Language">{{options}}</select></div>
+<button id="theme" aria-label="{{theme}}"><svg viewBox="0 0 24 24"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg></button>
+</nav></header>
+<main>
+<section id="start">
+<h1 id="lead">{{heading}}</h1>
+<p id="sub">{{sub}}</p>
+<div class="pad">
+<textarea id="input" spellcheck="false" dir="auto" aria-label="{{hint}}"></textarea>
+<img class="art" alt="" src="{{root}}mark.svg">
+<div class="hint"><span id="hint">{{hint}}</span><kbd id="mod">Ctrl</kbd><kbd>V</kbd></div>
+<button class="primary" id="paste"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="16" rx="2"/><rect x="9" y="3" width="6" height="4" rx="1" fill="var(--teal)"/><path d="M9 12h6m-6 4h4"/></svg><span id="pasteText">{{paste}}</span></button>
+</div>
+<section class="samples">
+<h2 id="try">{{try}}</h2>
+<div class="choices">
+<button id="answer"><svg viewBox="0 0 24 24"><path d="M10 4Q11 13 19 13 11 14 10 22 9 14 1 13 9 12 10 4ZM19 2v6m-3-3h6"/></svg><span>{{answer}}</span></button>
+<button id="article"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18m-14-2.5h.1M8 13h8m-8 3h5"/></svg><span>{{article}}</span></button>
+<button id="table"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M10 10v10"/></svg><span>{{table}}</span></button>
+</div></section>
+<aside><details><summary id="faq">{{faq}}</summary><p id="help">{{help}}</p></details>
+<details><summary id="privacy">{{privacy}}</summary><p id="privateAnswer">{{privateAnswer}}</p></details></aside>
+</section>
+<section id="result" hidden>
+<div class="tools"><span id="status"></span><button id="clear">{{clear}}</button><button id="save">{{save}}</button><button id="copy" class="primary">{{copy}}</button></div>
+<div class="grid"><section><label for="editor">Markdown</label><textarea id="editor" spellcheck="false" dir="auto"></textarea></section>
+<section><div class="label"><span id="view">{{view}}</span><button id="expand">{{expand}}</button></div><article id="preview"></article></section></div>
+</section>
+<div id="notice" role="status"></div>
+<footer><span id="pitch">{{pitch}}</span><a id="mac" href="https://apps.apple.com/app/id6823574802?pt=129406481&amp;ct=web_paste&amp;mt=12" target="_blank" rel="noopener">{{mac}} ↗</a></footer>
+<dialog><button id="back">{{back}}</button><iframe title="Flow Reader"></iframe></dialog>
+</main></body></html>

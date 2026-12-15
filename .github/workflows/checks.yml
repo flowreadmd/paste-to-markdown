@@ -1,0 +1,22 @@
+name: Flow Paste checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  paste:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: stable
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: dart pub get --enforce-lockfile
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
