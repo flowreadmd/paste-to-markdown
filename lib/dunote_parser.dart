@@ -1,8 +1,8 @@
 /// duNote 净化引擎的公开接口。
 ///
-/// 这是**纯 Dart** 包（SPEC §1 关键约束 1）：不 import 任何 Flutter 库，因此可以
-/// 脱离 UI 单测，也能被 `bin/dunote_parse.dart` 当 CLI 直接跑。图片本地化、写盘、
-/// 主题渲染都在 app 层，parser 只负责 HTML/纯文本 → 统一 AST → Markdown。
+/// 这是纯 Dart 包，不依赖 Flutter。调用 [purifyHtml] / [purifyPlainText] 可脱离 UI
+/// 验证转换；本仓库的浏览器入口是 `web/bridge.dart`，编译后暴露 `flowConvert`。
+/// parser 只负责 HTML/纯文本 → AST → Markdown；剪贴板、预览及下载由 Web 层处理。
 library;
 
 export 'src/adapt/adapter.dart';

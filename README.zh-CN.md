@@ -31,6 +31,8 @@
 
 转换对象是剪贴板内容。请先在 Word 里选中所需部分，无需上传 .docx 文件。
 
+[查看可复现的 HTML → Markdown 示例](examples/README.md)：包含输入片段、实际转换结果和本地验证命令。
+
 ![源码和阅读预览](media/result-zh.png)
 
 浏览器拒绝读取剪贴板时，仍可用键盘粘贴。预览默认跳过远程图片。页面不保存剪贴板正文，系统剪贴板历史和下载文件由设备管理。
@@ -57,3 +59,5 @@ python3 -m http.server 8081 --bind 127.0.0.1 --directory dist
 [MIT](LICENSE) · [许可说明](NOTICE.md)
 
 [Flow Reader](https://github.com/flowreadmd/markdown-reader) · [Flow](https://github.com/flowreadmd)
+
+[反馈问题](https://github.com/flowreadmd/paste-to-markdown/issues/new?template=bug_report.yml) · [参与贡献](CONTRIBUTING.zh-CN.md)

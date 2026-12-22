@@ -31,6 +31,8 @@ Copy a two-column table or choose the **Table** example. The Markdown looks like
 
 Flow Paste reads clipboard content. Select the cells in Word first. No .docx upload is needed.
 
+See the [reproducible HTML → Markdown example](examples/README.md) for an input fragment, actual parser output and a local verification command.
+
 ![Markdown editor and reading preview](media/result-en.png)
 
 The clipboard button needs browser permission. Keyboard paste still works when permission is denied. The preview skips remote images. Clipboard contents are not saved by the page. System clipboard history and downloaded files are controlled by your device.
@@ -59,3 +61,5 @@ Copy an answer, then press **⇧⌘V** in [Flow for Mac](https://apps.apple.com/
 [MIT](LICENSE) · [Notices](NOTICE.md)
 
 [Flow Reader](https://github.com/flowreadmd/markdown-reader) · [Flow](https://github.com/flowreadmd)
+
+[Report a bug](https://github.com/flowreadmd/paste-to-markdown/issues/new?template=bug_report.yml) · [Contribute](CONTRIBUTING.md)

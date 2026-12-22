@@ -1,0 +1,61 @@
+name: Conversion or browser bug / 转换或浏览器问题
+description: Report a small, sanitized reproduction / 提供最小脱敏复现
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Replace private text, URLs and credentials with synthetic data. Preserve only the HTML structure needed to reproduce the problem.
+        请替换私人文字、内部链接和凭证，只保留复现需要的 HTML 结构。
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area / 问题范围
+      options:
+        - HTML or plain-text conversion / HTML 或纯文本转换
+        - Clipboard or permissions / 剪贴板或权限
+        - Markdown preview / Markdown 预览
+        - Copy or download / 复制或下载
+        - Local build or tests / 本地构建或测试
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser, OS and revision / 浏览器、系统和版本
+      placeholder: Chrome version, macOS/Windows/Linux version, deployed site or commit
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps and source / 步骤与来源
+      description: Include the source app and whether you selected text or clicked a copy button. If known, say whether the clipboard contained HTML or only plain text.
+    validations:
+      required: true
+  - type: textarea
+    id: input
+    attributes:
+      label: Minimal sanitized input / 最小脱敏输入
+      description: Paste a small HTML fragment or plain-text sample. Do not attach an entire private document.
+      render: html
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result / 期望结果
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result or error / 实际结果或报错
+      description: Include the resulting Markdown or visible error. Remove personal data from screenshots and logs.
+    validations:
+      required: true
+  - type: checkboxes
+    id: sanitized
+    attributes:
+      label: Privacy check / 脱敏检查
+      options:
+        - label: I removed private content, internal links and credentials / 我已删除私密内容、内部链接和凭证
+          required: true
