@@ -7,8 +7,19 @@
     "test": "node --test test/*.test.mjs"
   },
   "dependencies": {
-    "marked": "15.0.7",
+    "@tesseract.js-data/chi_sim": "1.0.0",
+    "@tesseract.js-data/eng": "1.0.0",
+    "@xmldom/xmldom": "0.8.15",
     "dompurify": "3.5.1",
-    "playwright-core": "https://registry.npmjs.org/playwright-core/-/playwright-core-1.55.1.tgz"
+    "fflate": "0.8.4",
+    "mammoth": "1.13.1",
+    "marked": "15.0.7",
+    "papaparse": "5.7.2",
+    "pdfjs-dist": "6.5.438",
+    "playwright-core": "https://registry.npmjs.org/playwright-core/-/playwright-core-1.55.1.tgz",
+    "tesseract.js": "7.0.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
   }
 }

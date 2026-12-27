@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; img-src 'self' data: blob:; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; font-src 'self' blob: data:; img-src 'self' data: blob:; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>{{title}} | Flow Paste</title>
 <meta name="description" content="{{faq}} {{sub}}">
 <meta property="og:title" content="{{title}} | Flow Paste">
@@ -27,11 +27,26 @@
 <section id="start">
 <h1 id="lead">{{heading}}</h1>
 <p id="sub">{{sub}}</p>
-<div class="pad">
+<div class="pad" id="pad">
 <textarea id="input" spellcheck="false" dir="auto" aria-label="{{hint}}"></textarea>
 <img class="art" alt="" src="{{root}}mark.svg">
 <div class="hint"><span id="hint">{{hint}}</span><kbd id="mod">Ctrl</kbd><kbd>V</kbd></div>
-<button class="primary" id="paste"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="16" rx="2"/><rect x="9" y="3" width="6" height="4" rx="1" fill="var(--teal)"/><path d="M9 12h6m-6 4h4"/></svg><span id="pasteText">{{paste}}</span></button>
+<div class="intake">
+<button class="primary" id="choose"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18V6a2 2 0 0 1 2-2h5l2.5 3H19a2 2 0 0 1 2 2v2M5 20h13a2 2 0 0 0 2-1.5l2-7H6l-3 7A2 2 0 0 0 5 20Z"/></svg><span id="chooseLabel">{{choose}}</span></button>
+<input id="file" type="file" hidden multiple>
+<button class="alternate" id="paste"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="16" rx="2"/><rect x="9" y="3" width="6" height="4" rx="1" fill="var(--paper)"/><path d="M9 12h6m-6 4h4"/></svg><span id="pasteText">{{paste}}</span></button>
+</div>
+<div id="working" hidden role="status"><span class="spinner"></span><span id="progress"></span><button id="cancel">{{cancel}}</button></div>
+</div>
+<div class="format-row">
+  <span>PDF · Word · Excel · HTML · <span id="pictures">{{pictures}}</span></span>
+  <div id="formats">
+    <button id="more" aria-expanded="false" aria-controls="formatPanel"><span id="formatTitle">{{formats}}</span><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+    <div id="formatPanel" role="region" aria-labelledby="more" hidden>
+      <div id="formatsList"></div>
+      <p id="local">{{local}}</p>
+    </div>
+  </div>
 </div>
 <section class="samples">
 <h2 id="try">{{try}}</h2>
@@ -44,7 +59,8 @@
 <details><summary id="privacy">{{privacy}}</summary><p id="privateAnswer">{{privateAnswer}}</p></details></aside>
 </section>
 <section id="result" hidden>
-<div class="tools"><span id="status"></span><button id="clear">{{clear}}</button><button id="save">{{save}}</button><button id="copy" class="primary">{{copy}}</button></div>
+<div class="tools"><span id="status" role="status"></span><button id="clear">{{clear}}</button><button id="save">{{save}}</button><button id="copy" class="primary">{{copy}}</button></div>
+<p id="skipped" hidden></p>
 <div class="grid"><section><label for="editor">Markdown</label><textarea id="editor" spellcheck="false" dir="auto"></textarea></section>
 <section><div class="label"><span id="view">{{view}}</span><button id="expand">{{expand}}</button></div><article id="preview"></article></section></div>
 </section>

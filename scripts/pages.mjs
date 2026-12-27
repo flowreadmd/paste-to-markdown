@@ -6,7 +6,7 @@ import { languages } from '../web/locales.js';
 const base = new URL(process.env.SITE_URL || 'https://flowreadmd.com/paste/');
 if (!base.pathname.endsWith('/')) throw Error('SITE_URL needs a trailing slash');
 const version = name => createHash('sha256').update(readFileSync('dist/'+name)).digest('hex').slice(0,12);
-const app = readFileSync('dist/app.js','utf8').replace(/\.\/(config|locales)\.js/g,
+const app = readFileSync('dist/app.js','utf8').replace(/\.\/(config|locales|documents|recognize)\.js/g,
   (path,name) => path+'?v='+version(name+'.js'));
 writeFileSync('dist/app.js',app);
 const template = readFileSync('web/index.html','utf8').replace(/{{root}}([\w.-]+)/g,

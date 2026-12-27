@@ -1,8 +1,8 @@
 [English](README.md) · **简体中文**
 
-# Flow Paste · 网页、表格和 AI 回答在线转 Markdown
+# Flow Paste · PDF、Word、图片和剪贴板一键转 Markdown
 
-从 ChatGPT、Claude、Gemini、网页或 Word 复制带格式的内容。Flow Paste 在浏览器里将剪贴板中的 HTML 转成可编辑的 Markdown，支持 16 种界面语言。
+把文件拖进页面，或者粘贴网页选区、表格和 AI 回答。转换后直接编辑、复制或下载 Markdown。支持 16 种界面语言，文件内容在本机处理。
 
 [在线转 Markdown](https://flowreadmd.com/paste/zh/?utm_source=github&utm_medium=readme&utm_campaign=paste)
 
@@ -14,9 +14,24 @@
   <a href="https://apps.apple.com/app/id6823574802?pt=129406481&amp;ct=github_paste&amp;mt=12"><img src="media/mac-zh.svg" width="190" alt="下载 Mac 版"></a>
 </p>
 
+## 直接打开文件
+
+| 输入 | 得到的内容 |
+| --- | --- |
+| PDF | 读取文字层，扫描页保留页图。复杂栏位、表格、公式或阅读顺序可能有偏差 |
+| DOCX | 标题、列表、表格、链接和可读取的内嵌图片 |
+| XLSX、CSV、TSV | 工作表与表格，保留文本和可用的缓存值，不执行公式 |
+| HTML、HTM、URL、Webloc | 本地网页正文或书签，使用可验证的文件内信息还原来源和相对链接。Webloc 仅支持 XML |
+| PNG、JPEG、WebP | 尝试本地识字，识别不全也保留原图 |
+| TXT、MD、Markdown | 文字或 Markdown 源码 |
+
+一次最多选择 12 份文件，按顺序合成一份 Markdown。成功的文件可以直接使用，失败的文件单独列出。没有配图时下载 .md，有配图时下载包含 note.md 和 assets 的 ZIP。复制按钮只复制编辑框内的文字，跨设备保留配图请使用 ZIP。
+
+图片和每份 PDF 的前 5 个扫描页会尝试识别简体中文与英文。首次使用时浏览器按需从本站加载识别资源。加载失败、超时或置信度过低时保留图片，无需先校对。单文件上限 32 MiB，文本类上限 4 MiB，PDF 最多 120 页，批量输入合计最多 64 MiB。解析时另有限额。请用新版浏览器打开，旧版 DOC、XLS 请先另存为 DOCX、XLSX。
+
 ## 如何把 ChatGPT 回答转成 Markdown？
 
-选中回答正文并复制，在 Flow Paste 按 **⌘V** 或 **Ctrl+V**。对照预览检查标题、列表和代码，再复制结果或下载 .md 文件。若来源的复制按钮只提供纯文本，可以改为直接选中正文复制。已丢失的格式无法从纯文本恢复。
+选中回答正文并复制，在 Flow Paste 按 **⌘V** 或 **Ctrl+V**。转换后可直接复制结果或下载 .md 文件。若来源的复制按钮只提供纯文本，可以改为直接选中正文复制。已丢失的格式无法从纯文本恢复。
 
 ## 网页或 Word 表格转换示例
 
@@ -29,7 +44,7 @@
 | 穿林 | 4 km |
 ```
 
-转换对象是剪贴板内容。请先在 Word 里选中所需部分，无需上传 .docx 文件。
+也可以拖入整份 DOCX。若只需要一段内容，选中后复制粘贴即可。
 
 [查看可复现的 HTML → Markdown 示例](examples/README.md)：包含输入片段、实际转换结果和本地验证命令。
 

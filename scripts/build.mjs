@@ -5,7 +5,7 @@ import { resolve } from 'node:path';
 execFileSync('dart', ['compile', 'js', '-O2', '--no-source-maps', 'web/bridge.dart', '-o', '.dart_tool/engine.js'], {stdio:'inherit'});
 rmSync('dist', {recursive:true, force:true});
 mkdirSync('dist/licenses', {recursive:true});
-for (const name of ['mark.svg','locales.js','app.js','style.css','favicon.png']) cpSync('web/'+name, 'dist/'+name);
+for (const name of ['mark.svg','locales.js','app.js','recognize.js','style.css','favicon.png']) cpSync('web/'+name, 'dist/'+name);
 cpSync('.dart_tool/engine.js','dist/engine.js');
 cpSync('node_modules/marked/marked.min.js','dist/marked.js');
 cpSync('node_modules/dompurify/dist/purify.min.js','dist/purify.js');
@@ -24,4 +24,6 @@ writeFileSync('dist/config.js', 'export const integrated = ' + integrated + ';\n
 console.log(integrated ? 'Bundled Flow Reader' : 'Standalone Markdown preview');
 cpSync('UNICODE-LICENSE.txt','dist/licenses/Unicode.txt');
 cpSync('NOTICE.md','dist/NOTICE.md');
+await import('./documents.mjs');
+await import('./ocr.mjs');
 await import('./pages.mjs');

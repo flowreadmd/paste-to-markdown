@@ -1,3 +1,5 @@
+import { extensions, convertFile, pack } from './documents.js';
+import { readPictures } from './recognize.js';
 import { integrated } from './config.js';
 import { languages } from './locales.js';
 
@@ -36,7 +38,10 @@ function localize(code) {
   $('input').setAttribute('aria-label',l.hint);
   $('theme').setAttribute('aria-label',l.theme);
   $('notice').textContent = '';
-  if (info) $('status').textContent = info.lossy ? l.loss : l.done;
+  for (const [id,key] of Object.entries({chooseLabel:'choose',formatTitle:'formats',
+      local:'local',cancel:'cancel',pictures:'pictures'})) $(id).textContent = l[key];
+  renderFormats();
+  localizeResult();
   const link = document.querySelector('link[hreflang="'+code+'"]');
   document.querySelector('link[rel=canonical]').href = link.href;
   document.querySelector('meta[name=description]').content = l.faq + ' ' + l.sub;
@@ -60,36 +65,221 @@ $('theme').onclick = () => document.documentElement.classList.toggle('dark');
 $('expand').hidden = !integrated;
 localize(has(requested) ? requested : has(initial) ? initial : 'en');
 
+function localizeResult() {
+  const pictures = info?.assets?.size > 0;
+  $('save').textContent = pictures ? l.zip : l.save;
+  $('save').classList.toggle('primary',pictures);
+  $('copy').classList.toggle('primary',!pictures);
+  $('expand').hidden = !integrated || pictures;
+  if (!info) return;
+  const state = pictures ? l.kept : info.lossy || info.partial ? l.loss : l.done;
+  $('status').textContent = info.name ? info.name+' · '+state : state;
+  $('skipped').hidden = !info.skipped?.length;
+  $('skipped').textContent = info.skipped?.length
+    ? info.skipped.map(([name,reason])=>name+' · '+fileError(reason)).join(' / ') : '';
+}
+const fileError = code => ['locked','empty','limit','unsupported'].includes(code) ? l[code] : l.failed;
+function renderFormats() {
+  const groups = [
+    ['PDF · Word', ['pdf','docx']],
+    ['Excel', ['xlsx','csv','tsv']],
+    [l.article, ['html','htm','url','webloc']],
+    ['Markdown', ['md','markdown','txt']],
+    [l.pictures, ['png','jpg','jpeg','webp']]
+  ];
+  $('formatsList').replaceChildren();
+  for (const [title,types] of groups) {
+    const line = document.createElement('div');
+    const list = document.createElement('span');
+    list.textContent = types.filter(type=>extensions.includes(type)).join(' · ').toUpperCase();
+    line.append(document.createTextNode(title),list);
+    $('formatsList').append(line);
+  }
+}
+let pinned = false;
+function showFormats(open) {
+  if (!open) pinned = false;
+  $('formatPanel').hidden = !open;
+  $('more').setAttribute('aria-expanded',String(open));
+}
+$('formats').onpointerenter = e => { if (e.pointerType === 'mouse') showFormats(true); };
+$('formats').onpointerleave = () => { if (!pinned) showFormats(false); };
+$('more').onclick = () => { pinned = !pinned; showFormats(pinned); };
+$('formats').onfocusout = e => { if (!$('formats').contains(e.relatedTarget)) showFormats(false); };
+document.addEventListener('pointerdown',e=>{
+  if (!$('formats').contains(e.target)) showFormats(false);
+});
+document.addEventListener('keydown',e=>{
+  if (e.key === 'Escape' && !$('formatPanel').hidden) {
+    showFormats(false);
+    $('more').focus();
+  } else if (e.key === 'Escape' && job) cancelJob();
+});
+
+const pictures = new Map();
+function forgetPictures() {
+  for (const url of pictures.values()) URL.revokeObjectURL(url);
+  pictures.clear();
+}
 function preview() {
-  const html = marked.parse(editor.value);
-  // Keep only text formatting. Never put original clipboard HTML into the document.
+  // Raw markup is never inserted. Only create image nodes from known,
+  // validated local attachments, after sanitizing all other output.
+  const renderer = new marked.Renderer();
+  const slots = [];
+  renderer.image = ({href}) => {
+    if (!pictures.has(href)) return '';
+    slots.push(href);
+    return '<span data-slot="'+(slots.length-1)+'"></span>';
+  };
+  const html = marked.parse(editor.value,{renderer});
   $('preview').innerHTML = DOMPurify.sanitize(html, {
-    ALLOWED_TAGS: 'p h1 h2 h3 h4 h5 h6 blockquote pre code strong em del hr br ul ol li table thead tbody tr th td a sup sub'.split(' '),
-    ALLOWED_ATTR: ['href','title','start'], ALLOW_DATA_ATTR:false
+    ALLOWED_TAGS: 'p h1 h2 h3 h4 h5 h6 blockquote pre code strong em del hr br ul ol li table thead tbody tr th td a sup sub span'.split(' '),
+    ALLOWED_ATTR: ['href','title','start','data-slot'], ALLOW_DATA_ATTR:false
   });
+  for (const slot of $('preview').querySelectorAll('span[data-slot]')) {
+    const url = pictures.get(slots[Number(slot.dataset.slot)]);
+    if (!url) continue;
+    const image = document.createElement('img');
+    image.src = url;
+    image.alt = l.pictures;
+    image.loading = 'lazy';
+    slot.replaceWith(image);
+  }
   for (const a of $('preview').querySelectorAll('a')) {
     if (!/^https?:\/\//i.test(a.getAttribute('href') || '')) a.removeAttribute('href');
     a.rel = 'noopener noreferrer'; a.target = '_blank';
   }
 }
 editor.oninput = () => { preview(); $('notice').textContent = ''; };
+
+function present(result) {
+  if (!result.markdown?.trim()) throw Error('empty');
+  forgetPictures();
+  for (const [key,bytes] of result.assets || []) {
+    const type = key.endsWith('.jpg') ? 'jpeg' : key.split('.').pop();
+    pictures.set(key,URL.createObjectURL(new Blob([bytes],{type:'image/'+type})));
+  }
+  info = result;
+  editor.value = info.markdown;
+  preview();
+  editor.scrollTop = $('preview').scrollTop = 0;
+  showFormats(false);
+  $('start').hidden = true;
+  $('result').hidden = false;
+  $('notice').textContent = '';
+  localizeResult();
+  window.scrollTo(0,0);
+}
 function convert(html, text = '') {
+  if (job || $('start').hidden) return;
+  try { present(window.flowConvert(html, text)); }
+  catch { $('notice').textContent = l.error; }
+}
+
+let job = null;
+function setBusy(active) {
+  $('working').hidden = !active;
+  $('pad').setAttribute('aria-busy',String(active));
+  for (const id of ['choose','input','paste','article','answer','table','more']) $(id).disabled = active;
+  if (active) $('cancel').focus({preventScroll:true});
+}
+function cancelJob() {
+  job?.abort();
+  job = null;
+  setBusy(false);
+  $('choose').focus({preventScroll:true});
+}
+
+const MAX_BYTES = 64 * 1024 * 1024;
+async function openFiles(files) {
+  if (job || !files.length || $('start').hidden) return;
+  if (files.length > 12 || files.reduce((n,f)=>n+f.size,0)>MAX_BYTES) {
+    $('notice').textContent = l.limit+' · 12 / 64 MiB';
+    return;
+  }
+  const controller = job = new AbortController();
+  const {signal} = controller;
+  const notes = [], assets = new Map(), skipped = [];
+  let size = 0, partial = false, serial = 0;
+  $('notice').textContent = '';
+  showFormats(false);
+  setBusy(true);
   try {
-    info = window.flowConvert(html, text);
-    if (!info.markdown.trim()) throw new Error('empty');
-    editor.value = info.markdown;
-    preview();
-    $('start').hidden = true;
-    $('result').hidden = false;
-    localize($('lang').value);
+    for (const [index,file] of files.entries()) {
+      const prefix = files.length === 1 ? '' : (index+1)+' / '+files.length+' · ';
+      const onProgress = (page,total) => {
+        if (controller === job) $('progress').textContent = prefix + file.name + ' · ' + l.converting +
+          (total > 1 ? ' '+page+' / '+total : '…');
+      };
+      onProgress();
+      try {
+        const plain = await convertFile(file,{signal,onProgress});
+        const result = await readPictures(plain,file,signal,onProgress);
+        signal.throwIfAborted();
+        const incoming = [...result.assets.values()].reduce((n,b)=>n+b.length,result.markdown.length*2);
+        if (size+incoming > MAX_BYTES) throw Error('limit');
+        size += incoming;
+        const mapping = new Map();
+        for (const [path,bytes] of result.assets) {
+          const name = path.replace(/-\d+\./,'-'+(++serial)+'.');
+          mapping.set(path,name);
+          assets.set(name,bytes);
+        }
+        const body = result.markdown.replace(/\]\((assets\/[\w.-]+)\)/g,
+          (match,key)=>mapping.has(key) ? ']('+mapping.get(key)+')' : match);
+        const title = file.name.replace(/\.[^.]+$/,'').replace(/[\\`*_[\]<>#|\r\n]/g,' ');
+        notes.push((files.length>1 ? '# '+title+'\n\n' : '')+body);
+        partial ||= result.partial;
+      } catch (e) {
+        if (signal.aborted) return;
+        skipped.push([file.name,e.message]);
+      }
+    }
+    if (!notes.length) {
+      $('notice').textContent = skipped.slice(0,3).map(([file,code])=>file+' · '+fileError(code)).join(' / ');
+      return;
+    }
+    const name = files.length === 1 ? files[0].name : notes.length+' / '+files.length;
+    present({markdown:notes.join('\n\n---\n\n'),assets,name,partial,skipped});
   } catch {
-    $('notice').textContent = l.error;
+    if (!signal.aborted) $('notice').textContent = l.failed;
+  } finally {
+    if (controller === job) {
+      job = null;
+      setBusy(false);
+    }
   }
 }
+$('file').accept = extensions.map(x=>'.'+x).join(',');
+$('choose').onclick = ()=>$('file').click();
+$('file').onchange = e => {
+  const files = Array.from(e.target.files);
+  e.target.value = '';
+  openFiles(files);
+};
+for (const event of ['dragover','drop','dragleave','dragend']) {
+  document.addEventListener(event, e=>{
+    if (event==='dragleave' || event==='dragend') {
+      if (!e.relatedTarget || !document.documentElement.contains(e.relatedTarget))
+        $('pad').classList.remove('dragging');
+      return;
+    }
+    if (!e.dataTransfer?.types.includes('Files')) return;
+    e.preventDefault();
+    if ($('start').hidden || job) { e.dataTransfer.dropEffect='none'; return; }
+    $('pad').classList.toggle('dragging',event === 'dragover');
+    if (event==='drop') openFiles(Array.from(e.dataTransfer.files));
+  });
+}
+$('cancel').onclick = cancelJob;
 document.addEventListener('paste', event => {
-  if ($('start').hidden || !event.clipboardData) return;
+  if ($('start').hidden || !event.clipboardData || job) return;
   event.preventDefault();
-  convert(event.clipboardData.getData('text/html'),event.clipboardData.getData('text/plain'));
+  const data = event.clipboardData;
+  const html = data.getData('text/html');
+  const files = Array.from(data.files);
+  if (files.length && (!html || !data.getData('text/plain').trim())) return openFiles(files);
+  convert(html,data.getData('text/plain'));
 });
 $('input').oninput = e => {
   if (e.isComposing) return;
@@ -104,7 +294,13 @@ $('paste').onclick = async () => {
       const item = items.find(x => x.types.includes(type));
       return item ? (await item.getType(type)).text() : '';
     };
-    convert(await read('text/html'), await read('text/plain'));
+    const html = await read('text/html');
+    const image = items.find(item=>item.types.includes('image/png'));
+    const text = await read('text/plain');
+    if (image && (!html || !text.trim())) {
+      return openFiles([new File([await image.getType('image/png')],'Clipboard.png',{type:'image/png'})]);
+    }
+    convert(html,text);
   } catch {
     $('input').focus();
     $('notice').textContent = l.manual;
@@ -119,10 +315,14 @@ $('copy').onclick = async () => {
 };
 $('save').onclick = () => {
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([editor.value], {type:'text/markdown;charset=utf-8'}));
-  a.download = 'flow.md'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  const zip = info.assets?.size > 0;
+  const data = zip ? pack(editor.value,info.assets) : editor.value;
+  a.href = URL.createObjectURL(new Blob([data],{type:zip?'application/zip':'text/markdown;charset=utf-8'}));
+  const name = info.name && !info.name.includes('/') ? info.name.replace(/\.[^.]+$/,'') : 'flow';
+  a.download = name + (zip ? '.zip' : '.md'); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 };
 $('clear').onclick = () => {
+  forgetPictures();
   info = null; editor.value = ''; $('preview').replaceChildren();
   $('start').hidden = false; $('result').hidden = true;
   $('notice').textContent = ''; $('input').focus();

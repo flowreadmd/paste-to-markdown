@@ -1,8 +1,8 @@
 **English** · [简体中文](README.zh-CN.md)
 
-# Flow Paste · HTML to Markdown converter
+# Flow Paste · PDF, Word, images and clipboard to Markdown
 
-Copy formatted text from ChatGPT, Claude, Gemini, a web page or Word. Flow Paste converts the HTML on your clipboard to editable Markdown in your browser. It supports 16 interface languages.
+Drop files or paste web selections, tables and AI answers. Edit, copy or download the resulting Markdown in your browser. File contents stay on your device. Available in 16 interface languages.
 
 [Convert to Markdown online](https://flowreadmd.com/paste/en/?utm_source=github&utm_medium=readme&utm_campaign=paste)
 
@@ -14,9 +14,24 @@ Copy formatted text from ChatGPT, Claude, Gemini, a web page or Word. Flow Paste
   <a href="https://apps.apple.com/app/id6823574802?pt=129406481&amp;ct=github_paste&amp;mt=12"><img src="media/mac-en.svg" width="190" alt="Get Flow for Mac"></a>
 </p>
 
+## Drop files to convert
+
+| Input | Output |
+| --- | --- |
+| PDF | Text in reading order where possible. Image-only pages stay attached. Columns, tables and equations can lose structure. |
+| DOCX | Headings, lists, tables, links and supported embedded images. |
+| XLSX, CSV, TSV | Worksheets and tables. Uses available cached values without executing formulas. |
+| HTML, HTM, URL, Webloc | Local article or bookmark. Resolves relative links from available page metadata. Webloc requires XML. |
+| PNG, JPEG, WebP | Local text recognition with the original picture attached. |
+| TXT, MD, Markdown | Text or Markdown source. |
+
+Select up to 12 files to combine them in order. If some fail, the rest remain available. Text downloads as .md. Downloads with pictures include note.md and assets in a ZIP. Copy takes the editor text only. Use the ZIP to move pictures with the note.
+
+The browser attempts English and Simplified Chinese OCR on pictures and up to five scanned pages per PDF. It loads recognition files from this site on demand. Missing resources, low confidence or a timeout leave the picture in place. Limits include 32 MiB per file, 4 MiB for text formats, 120 pages per PDF and 64 MiB per batch. Additional memory and parser limits apply. Use a recent browser. Convert legacy DOC and XLS to DOCX and XLSX first.
+
 ## How do I convert a ChatGPT answer to Markdown?
 
-Select the answer and copy it. Paste into Flow Paste with **⌘V** or **Ctrl+V**, compare the preview with the original, then copy the Markdown or download a .md file. If a chat app’s copy button returns plain text, select the formatted answer directly. Formatting lost before pasting cannot be recovered.
+Select the answer and copy it. Paste into Flow Paste with **⌘V** or **Ctrl+V**, then copy the Markdown or download a .md file. If a chat app’s copy button returns plain text, select the formatted answer directly. Formatting lost before pasting cannot be recovered.
 
 ## Convert a web or Word table to Markdown
 
@@ -29,7 +44,7 @@ Copy a two-column table or choose the **Table** example. The Markdown looks like
 | Forest | 4 km |
 ```
 
-Flow Paste reads clipboard content. Select the cells in Word first. No .docx upload is needed.
+Drop a whole DOCX file, or select and paste just the cells you need.
 
 See the [reproducible HTML → Markdown example](examples/README.md) for an input fragment, actual parser output and a local verification command.
 
