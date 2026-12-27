@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; font-src 'self' blob: data:; img-src 'self' data: blob:; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>{{title}} | Flow Paste</title>
-<meta name="description" content="{{faq}} {{sub}}">
-<meta property="og:title" content="{{title}} | Flow Paste">
-<meta property="og:description" content="{{sub}}">
+<title>{{title}} | Flow Markdown Converter</title>
+<meta name="description" content="{{description}}">
+<meta property="og:title" content="{{title}} | Flow Markdown Converter">
+<meta property="og:description" content="{{description}}">
 <meta property="og:type" content="website">
 {{links}}
 <link rel="icon" href="{{root}}favicon.png">
@@ -15,8 +15,8 @@
 <script src="{{root}}marked.js" defer></script><script src="{{root}}purify.js" defer></script><script src="{{root}}engine.js" defer></script>
 <script src="{{root}}app.js" type="module"></script>
 </head>
-<body>
-<header><a class="brand" href="https://flowreadmd.com/"><img src="{{root}}favicon.png" alt="">Flow Paste</a>
+<body data-format="{{kind}}">
+<header><a class="brand" href="https://flowreadmd.com/"><img src="{{root}}favicon.png" alt=""><span>Flow <b>Markdown Converter</b></span></a>
 <nav>
 <a id="readerLink" href="https://flowreadmd.com/reader/{{code}}/?utm_source=paste" target="_blank" rel="noopener">Reader ↗</a>
 <a href="https://github.com/flowreadmd/paste-to-markdown" target="_blank" rel="noopener">GitHub ↗</a>
@@ -48,7 +48,8 @@
     </div>
   </div>
 </div>
-<section class="samples">
+<div id="guides">{{guides}}</div>
+<section class="samples" {{otherSamples}}>
 <h2 id="try">{{try}}</h2>
 <div class="choices">
 <button id="answer"><svg viewBox="0 0 24 24"><path d="M10 4Q11 13 19 13 11 14 10 22 9 14 1 13 9 12 10 4ZM19 2v6m-3-3h6"/></svg><span>{{answer}}</span></button>

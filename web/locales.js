@@ -7,7 +7,7 @@ function add(code, ...rows) {
   languages[code] = Object.fromEntries(fields.map((key,i)=>[key,words[i]]));
 }
 add('zh',
-  "简体中文|一键转 Markdown|保留标题、表格和配图。文档、截图和 AI 回答都在本机转换。|一键转 Markdown · PDF, Word, Excel, HTML",
+  "简体中文|一键转 Markdown|保留标题、表格和配图。文档、截图和 AI 回答都在本机转换。|PDF、Word、Excel 和图片转 Markdown",
   "粘贴内容|拖入文件，或直接粘贴|试试示例|AI 回答|表格|网页|换一份|下载 .md|复制 Markdown|阅读预览|在 Reader 中打开|返回编辑",
   "用 ⇧⌘V 把下一段回答收藏到 Mac。|下载 Mac 版|已转换|部分格式可能丢失|已复制|请使用系统菜单或快捷键。|请先复制一段文字再粘贴。|切换主题",
   "怎样把 ChatGPT、网页或 Word 表格转成 Markdown？|选中 ChatGPT、Claude 或 Gemini 回答的正文，或在 Word 中选中表格，复制后粘贴到上方。也可以直接拖入 DOCX、PDF 和图片。转换完成后可复制或下载 Markdown，有配图时自动打包。若只得到纯文本，试试直接选中原文复制，已丢失的格式无法还原。|文件和粘贴的内容会上传吗？|不会。文档转换和图片识别都在浏览器内完成。关闭页面前，请复制结果或下载文件。",
@@ -15,7 +15,7 @@ add('zh',
   "选择文件|支持格式|文件留在本机。自动识别图片和前 5 个扫描页的中英文，识别不全时也会保留原图。|正在转换|取消|下载含图 ZIP",
   "未能导入|文件过大|文件已加密或受保护|未找到内容|格式暂不支持|已保留原图|图片");
 add('en',
-  "English|Convert to Markdown|Turn documents, screenshots and AI answers into editable text. Files stay in your browser.|Convert to Markdown · PDF, Word, Excel, HTML",
+  "English|Convert to Markdown|Turn documents, screenshots and AI answers into editable text. Files stay in your browser.|PDF, Word, Excel & Images to Markdown",
   "Paste|Drop files here or press|Try an example|AI answer|Table|Web page|Start over|Download .md|Copy Markdown|Preview|Open in Reader|Back to editor",
   "Save answers on your Mac with ⇧⌘V.|Get Flow for Mac|Converted|Check formatting|Copied|Use the system menu or keyboard shortcut.|Copy some text and try again.|Switch theme",
   "How do I convert ChatGPT answers, web pages or Word tables to Markdown?|Select the formatted answer in ChatGPT, Claude or Gemini, or select cells in Word. Copy and paste the selection above. You can also drop a DOCX, PDF or image. Copy the result or download it with its pictures. If a copy button returns plain text, select the original content directly. Lost formatting cannot be recovered.|Are my files or clipboard contents uploaded?|No. Conversion and image recognition run in your browser. Copy or save the result before closing this page.",

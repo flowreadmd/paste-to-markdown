@@ -1,6 +1,6 @@
 [English](CONTRIBUTING.md) · **简体中文**
 
-# 参与贡献 Flow Paste
+# 参与贡献 Flow Markdown Converter
 
 转换或浏览器问题请用[问题反馈表单](https://github.com/flowreadmd/paste-to-markdown/issues/new?template=bug_report.yml)。新增功能先开 issue，说明要完成的任务，再开始实现。
 

@@ -1,6 +1,7 @@
 import { extensions, convertFile, pack } from './documents.js';
 import { readPictures } from './recognize.js';
 import { integrated } from './config.js';
+import { pageCopy, guideLinks, formats } from './guides.js';
 import { languages } from './locales.js';
 
 const $ = id => document.getElementById(id);
@@ -13,17 +14,24 @@ for (const asset of document.querySelectorAll('link[rel=icon],link[rel=styleshee
   if (asset.tagName === 'LINK') asset.href = asset.href;
   else asset.src = asset.src;
 }
+const kind = document.body.dataset.format;
+const suffix = kind ? kind+'-to-markdown/' : '';
 const requested = new URLSearchParams(location.search).get('lang');
 const system = navigator.language;
 const preferred = /^zh-(TW|HK|MO|Hant)/i.test(system) ? 'zh-Hant' : system.split('-')[0];
-const has = code => Object.hasOwn(languages,code);
+const has = code => Object.hasOwn(languages,code) && (!kind || Object.hasOwn(formats[kind],code));
 const initial = location.pathname === root.pathname ? preferred : document.documentElement.lang;
 let info = null;
 let l;
 function localize(code) {
-  l = languages[code];
+  l = pageCopy(languages[code],code,kind);
+  $('guides').innerHTML = guideLinks(code,kind,l,root.pathname);
+  if (kind) {
+    $('runSample').onclick = runSample;
+    $('runSample').disabled = $('choose').disabled;
+  }
   document.documentElement.lang = code;
-  document.title = l.title + ' | Flow Paste';
+  document.title = l.title + ' | Flow Markdown Converter';
   $('lang').value = code;
   const reader = new URL($('readerLink').href);
   reader.pathname = '/reader/'+code+'/';
@@ -44,17 +52,17 @@ function localize(code) {
   localizeResult();
   const link = document.querySelector('link[hreflang="'+code+'"]');
   document.querySelector('link[rel=canonical]').href = link.href;
-  document.querySelector('meta[name=description]').content = l.faq + ' ' + l.sub;
-  const image = new URL('../'+(code.startsWith('zh')?'cover-zh.png':'social.png'),link.href).href;
+  document.querySelector('meta[name=description]').content = l.description;
+  const image = new URL((kind?'../../':'../')+(code.startsWith('zh')?'cover-zh.png':'social.png'),link.href).href;
   const schema = document.querySelector('[type="application/ld+json"]');
-  schema.textContent = JSON.stringify({...JSON.parse(schema.textContent), inLanguage:code, description:l.sub, url:link.href, image});
-  for (const [name,value] of Object.entries({title:document.title,description:l.sub,url:link.href,image})) {
+  schema.textContent = JSON.stringify({...JSON.parse(schema.textContent), inLanguage:code, description:l.description, url:link.href, image});
+  for (const [name,value] of Object.entries({title:document.title,description:l.description,url:link.href,image})) {
     document.querySelector('meta[property="og:'+name+'"]').content = value;
   }
 }
 $('lang').onchange = () => {
   localize($('lang').value);
-  const next = new URL($('lang').value+'/',root);
+  const next = new URL($('lang').value+'/'+suffix,root);
   next.search = location.search;
   next.searchParams.delete('lang');
   history.replaceState(null,'',next);
@@ -181,6 +189,7 @@ function setBusy(active) {
   $('working').hidden = !active;
   $('pad').setAttribute('aria-busy',String(active));
   for (const id of ['choose','input','paste','article','answer','table','more']) $(id).disabled = active;
+  if (kind) $('runSample').disabled = active;
   if (active) $('cancel').focus({preventScroll:true});
 }
 function cancelJob() {
@@ -188,6 +197,27 @@ function cancelJob() {
   job = null;
   setBusy(false);
   $('choose').focus({preventScroll:true});
+}
+
+async function runSample() {
+  if (job || $('start').hidden) return;
+  const controller = job = new AbortController();
+  const name = 'trail-'+document.documentElement.lang+'.'+formats[kind].ext;
+  $('notice').textContent = '';
+  $('progress').textContent = l.converting+'…';
+  setBusy(true);
+  let file;
+  try {
+    const response = await fetch(new URL('examples/'+name,root),{signal:controller.signal});
+    if (!response.ok) throw Error('Sample unavailable');
+    file = new File([await response.blob()],name);
+  } catch {
+    if (job === controller) $('notice').textContent = l.failed;
+  }
+  if (job !== controller) return;
+  job = null;
+  setBusy(false);
+  if (file) await openFiles([file]);
 }
 
 const MAX_BYTES = 64 * 1024 * 1024;

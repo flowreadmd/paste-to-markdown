@@ -118,5 +118,38 @@ test('one-step import on the localized site', async t=>{
     await page.waitForSelector('#notice:not(:empty)');
     assert(!await result.isVisible());
   });
+  await t.test('six localized entry pages convert the actual sample files',async()=>{
+    const sitemap = await readFile('dist/sitemap.xml','utf8');
+    for(const [lang,width] of [['zh',360],['en',1100]]) {
+      await page.setViewportSize({width,height:820});
+      for(const kind of ['pdf','word','image']) {
+        const route = '/'+lang+'/'+kind+'-to-markdown/';
+        const html = await readFile('dist'+route+'index.html','utf8');
+        assert(html.includes('Flow Markdown Converter') && !html.includes('{{'));
+        assert(sitemap.includes('/paste'+route+'</loc>'));
+        assert.equal(html.match(/hreflang=/g).length,3);
+        await page.goto(origin+route);
+        const canonical = () => page.getAttribute('link[rel=canonical]','href');
+        assert.equal(await canonical(),'https://flowreadmd.com/paste'+route);
+        const schema = JSON.parse(await page.textContent('[type="application/ld+json"]'));
+        assert.equal(schema.url,await canonical());
+        assert.equal(schema.name,'Flow Markdown Converter');
+        assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+        await page.click('#runSample');
+        await result.waitFor();
+        const md = await result.inputValue();
+        if (kind==='image') assert.match(md,/assets\/figure-1.png/);
+        else assert.match(md,lang==='zh'?/松林/:/Pine Lake/);
+        if(kind==='word') assert(md.includes('08:50') && md.includes('assets/'));
+        await page.selectOption('#lang',lang==='en'?'zh':'en');
+        assert.equal(await result.inputValue(),md);
+        assert.equal(new URL(await canonical()).pathname,'/paste'+new URL(page.url()).pathname);
+        await reset();
+        assert.equal(await page.locator('.related a').count(),3);
+        await page.locator('.related a').first().click();
+        assert.equal(await page.locator('.choices button:visible').count(),3);
+      }
+    }
+  });
   assert.deepEqual(errors,[]);
 });

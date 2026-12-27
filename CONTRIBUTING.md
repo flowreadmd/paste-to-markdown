@@ -1,6 +1,6 @@
 **English** · [简体中文](CONTRIBUTING.zh-CN.md)
 
-# Contributing to Flow Paste
+# Contributing to Flow Markdown Converter
 
 Use the [bug report form](https://github.com/flowreadmd/paste-to-markdown/issues/new?template=bug_report.yml) for a reproducible conversion or browser problem. For a proposed feature, open an issue describing the task before building it.
 

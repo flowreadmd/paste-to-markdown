@@ -1,18 +1,30 @@
 **English** · [简体中文](README.zh-CN.md)
 
-# Flow Paste · PDF, Word, images and clipboard to Markdown
+# Flow Markdown Converter
 
-Drop files or paste web selections, tables and AI answers. Edit, copy or download the resulting Markdown in your browser. File contents stay on your device. Available in 16 interface languages.
+Convert PDF, Word, Excel, HTML and images to Markdown in your browser. Drop a file or paste a screenshot, web selection or AI answer. Your files stay on your device.
 
 [Convert to Markdown online](https://flowreadmd.com/paste/en/?utm_source=github&utm_medium=readme&utm_campaign=paste)
 
-<a href="https://flowreadmd.com/paste/en/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=paste"><img src="media/cover-en.png" width="100%" alt="Flow Paste · Try Flow Paste"></a>
+<a href="https://flowreadmd.com/paste/en/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=paste"><img src="media/cover-en.png" width="100%" alt="Flow Markdown Converter · Try Flow Markdown Converter"></a>
 
 <p align="center">
-  <a href="https://flowreadmd.com/paste/en/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=paste"><img src="media/web-en.svg" width="190" alt="Try Flow Paste"></a>
+  <a href="https://flowreadmd.com/paste/en/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=paste"><img src="media/web-en.svg" width="190" alt="Try Flow Markdown Converter"></a>
   &nbsp;
   <a href="https://apps.apple.com/app/id6823574802?pt=129406481&amp;ct=github_paste&amp;mt=12"><img src="media/mac-en.svg" width="190" alt="Get Flow for Mac"></a>
 </p>
+
+## Try a real file
+
+Open a converter and choose **Try this file**. You can also download the source and drop it into the browser.
+
+| Online tool | Source file | What to check |
+| --- | --- | --- |
+| [PDF to Markdown](https://flowreadmd.com/paste/en/pdf-to-markdown/?utm_source=github&utm_medium=readme&utm_campaign=converter) | [PDF](examples/trail-en.pdf) | Extract text and keep scans as page images. |
+| [Word to Markdown](https://flowreadmd.com/paste/en/word-to-markdown/?utm_source=github&utm_medium=readme&utm_campaign=converter) | [DOCX](examples/trail-en.docx) | Check the table and download the illustration with the note. |
+| [Image to Markdown](https://flowreadmd.com/paste/en/image-to-markdown/?utm_source=github&utm_medium=readme&utm_campaign=converter) | [PNG](examples/trail-en.png) | Try local OCR with the original screenshot attached. |
+
+![The DOCX sample converted to Markdown with a table and an illustration](media/result-en.png)
 
 ## Drop files to convert
 
@@ -31,7 +43,7 @@ The browser attempts English and Simplified Chinese OCR on pictures and up to fi
 
 ## How do I convert a ChatGPT answer to Markdown?
 
-Select the answer and copy it. Paste into Flow Paste with **⌘V** or **Ctrl+V**, then copy the Markdown or download a .md file. If a chat app’s copy button returns plain text, select the formatted answer directly. Formatting lost before pasting cannot be recovered.
+Select the answer and copy it. Paste into the converter with **⌘V** or **Ctrl+V**, then copy the Markdown or download a .md file. If a chat app’s copy button returns plain text, select the formatted answer directly. Formatting lost before pasting cannot be recovered.
 
 ## Convert a web or Word table to Markdown
 
@@ -48,8 +60,6 @@ Drop a whole DOCX file, or select and paste just the cells you need.
 
 See the [reproducible HTML → Markdown example](examples/README.md) for an input fragment, actual parser output and a local verification command.
 
-![Markdown editor and reading preview](media/result-en.png)
-
 The clipboard button needs browser permission. Keyboard paste still works when permission is denied. The preview skips remote images. Clipboard contents are not saved by the page. System clipboard history and downloaded files are controlled by your device.
 
 ## Run locally
@@ -63,9 +73,9 @@ npm run build
 python3 -m http.server 8081 --bind 127.0.0.1 --directory dist
 ```
 
-[Open Flow Paste](http://127.0.0.1:8081/) and choose a sample. Serve only the generated `dist/` folder over HTTPS. Run `npm test` with Google Chrome installed.
+[Open Flow Markdown Converter](http://127.0.0.1:8081/) and choose a sample. Serve only the generated `dist/` folder over HTTPS. Run `npm test` with Google Chrome installed.
 
-The build generates 16 localized pages, hreflang links and sitemap.xml. The root follows the browser language. Use `/en/` or `/ja/` to choose a language directly. Set `SITE_URL` to the public base URL with a trailing slash before building. It defaults to `https://flowreadmd.com/paste/`.
+The build generates 16 localized tool pages, six English and Chinese file guides, hreflang links and sitemap.xml. The root follows the browser language. Use `/en/` or `/ja/` to choose a language directly. Set `SITE_URL` to the public base URL with a trailing slash before building. It defaults to `https://flowreadmd.com/paste/`.
 
 For the optional full-screen reading view, build [Flow Reader](https://github.com/flowreadmd/markdown-reader) alongside this repository, or set `READER_DIST` to its built directory before building Paste. The integration sends text directly to the embedded same-origin page. Standalone builds retain the split preview.
 

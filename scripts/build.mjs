@@ -5,7 +5,7 @@ import { resolve } from 'node:path';
 execFileSync('dart', ['compile', 'js', '-O2', '--no-source-maps', 'web/bridge.dart', '-o', '.dart_tool/engine.js'], {stdio:'inherit'});
 rmSync('dist', {recursive:true, force:true});
 mkdirSync('dist/licenses', {recursive:true});
-for (const name of ['mark.svg','locales.js','app.js','recognize.js','style.css','favicon.png']) cpSync('web/'+name, 'dist/'+name);
+for (const name of ['mark.svg','guides.js','locales.js','app.js','recognize.js','style.css','favicon.png']) cpSync('web/'+name, 'dist/'+name);
 cpSync('.dart_tool/engine.js','dist/engine.js');
 cpSync('node_modules/marked/marked.min.js','dist/marked.js');
 cpSync('node_modules/dompurify/dist/purify.min.js','dist/purify.js');

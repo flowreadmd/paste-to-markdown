@@ -1,18 +1,30 @@
 [English](README.md) · **简体中文**
 
-# Flow Paste · PDF、Word、图片和剪贴板一键转 Markdown
+# Flow Markdown Converter
 
-把文件拖进页面，或者粘贴网页选区、表格和 AI 回答。转换后直接编辑、复制或下载 Markdown。支持 16 种界面语言，文件内容在本机处理。
+把 PDF、Word、Excel、HTML 和图片转成 Markdown，也可以粘贴截图、网页选区或 AI 回答。转换在浏览器本地完成，原文件留在设备上。
 
 [在线转 Markdown](https://flowreadmd.com/paste/zh/?utm_source=github&utm_medium=readme&utm_campaign=paste)
 
-<a href="https://flowreadmd.com/paste/zh/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=paste"><img src="media/cover-zh.png" width="100%" alt="Flow Paste · 在线转 Markdown"></a>
+<a href="https://flowreadmd.com/paste/zh/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=paste"><img src="media/cover-zh.png" width="100%" alt="Flow Markdown Converter · 在线转 Markdown"></a>
 
 <p align="center">
   <a href="https://flowreadmd.com/paste/zh/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=paste"><img src="media/web-zh.svg" width="190" alt="在线转 Markdown"></a>
   &nbsp;
   <a href="https://apps.apple.com/app/id6823574802?pt=129406481&amp;ct=github_paste&amp;mt=12"><img src="media/mac-zh.svg" width="190" alt="下载 Mac 版"></a>
 </p>
+
+## 用示例试转
+
+打开下方页面，点「试转示例」即可对照结果。也可以下载原件，自己拖入转换。
+
+| 在线工具 | 示例原件 | 转换效果 |
+| --- | --- | --- |
+| [PDF 转 Markdown](https://flowreadmd.com/paste/zh/pdf-to-markdown/?utm_source=github&utm_medium=readme&utm_campaign=converter) | [PDF](examples/trail-zh.pdf) | 读取文字层，保留扫描页图像。 |
+| [Word 转 Markdown](https://flowreadmd.com/paste/zh/word-to-markdown/?utm_source=github&utm_medium=readme&utm_campaign=converter) | [DOCX](examples/trail-zh.docx) | 查看表格和随文档下载的图片。 |
+| [图片转 Markdown](https://flowreadmd.com/paste/zh/image-to-markdown/?utm_source=github&utm_medium=readme&utm_campaign=converter) | [PNG](examples/trail-zh.png) | 尝试本地识字，原图一并保留。 |
+
+![行程表转换结果，左边是 Markdown，右边是表格和配图](media/result-zh.png)
 
 ## 直接打开文件
 
@@ -31,7 +43,7 @@
 
 ## 如何把 ChatGPT 回答转成 Markdown？
 
-选中回答正文并复制，在 Flow Paste 按 **⌘V** 或 **Ctrl+V**。转换后可直接复制结果或下载 .md 文件。若来源的复制按钮只提供纯文本，可以改为直接选中正文复制。已丢失的格式无法从纯文本恢复。
+选中回答正文并复制，在 Flow Markdown Converter 按 **⌘V** 或 **Ctrl+V**。转换后可直接复制结果或下载 .md 文件。若来源的复制按钮只提供纯文本，可以改为直接选中正文复制。已丢失的格式无法从纯文本恢复。
 
 ## 网页或 Word 表格转换示例
 
@@ -47,8 +59,6 @@
 也可以拖入整份 DOCX。若只需要一段内容，选中后复制粘贴即可。
 
 [查看可复现的 HTML → Markdown 示例](examples/README.md)：包含输入片段、实际转换结果和本地验证命令。
-
-![源码和阅读预览](media/result-zh.png)
 
 浏览器拒绝读取剪贴板时，仍可用键盘粘贴。预览默认跳过远程图片。页面不保存剪贴板正文，系统剪贴板历史和下载文件由设备管理。
 
